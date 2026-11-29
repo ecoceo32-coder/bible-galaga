@@ -6,4 +6,4 @@
 - 원본 빌드 소스: `work/arcade/` (build.py·layer.js·layer.css) → `work/galaga-web/index.html`.
 
 ## 배포 방법
-`index.html` 을 `main` 브랜치 루트에 커밋·푸시하면 GitHub Pages가 자동 반영됩니다(1~2분).
+`index.html` 을 `main` 과 `gh-pages` 브랜치에 함께 커밋·푸시하면 GitHub Pages가 자동 반영됩니다(1~2분). Pages 소스는 `gh-pages` 브랜치다.
