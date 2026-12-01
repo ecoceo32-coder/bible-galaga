@@ -5155,7 +5155,7 @@ var Tet = (function(){
   function begin(){
     board = blank(); que = []; refillBag();
     if (location.search.indexOf('tetfill') >= 0){
-      for (var fx = 2; fx < COLS; fx++){ board[ROWS-1][fx] = '#888888'; }
+      for (var fx = 3; fx < COLS; fx++){ board[ROWS-1][fx] = '#888888'; }
     }
     nxt = popType();
     clearRows = null; acc = 0; dropFx = 0; combo = 0;
