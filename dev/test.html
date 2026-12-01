@@ -5029,7 +5029,7 @@ var Tet = (function(){
     for (i = a.length - 1; i > 0; i--){ j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
     que = que.concat(a);
   }
-  function popType(){ if (que.length < 2) refillBag(); return que.shift(); }
+  function popType(){ if (que.length < 2) refillBag(); if (location.search.indexOf('tetfill') >= 0) return 'I'; return que.shift(); }
   function mk(type){
     var d = DEFS[type], m = [], y, r;
     for (y = 0; y < d.m.length; y++) m.push(d.m[y].slice());
@@ -5155,7 +5155,7 @@ var Tet = (function(){
   function begin(){
     board = blank(); que = []; refillBag();
     if (location.search.indexOf('tetfill') >= 0){
-      for (var fx = 3; fx < COLS; fx++){ board[ROWS-1][fx] = '#888888'; }
+      for (var fx = 1; fx < COLS; fx++){ board[ROWS-1][fx] = '#888888'; }
     }
     nxt = popType();
     clearRows = null; acc = 0; dropFx = 0; combo = 0;
