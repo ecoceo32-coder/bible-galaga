@@ -167,6 +167,23 @@
     font-weight:800;font-size:12px;color:#dcb268;letter-spacing:.04em;text-shadow:0 0 7px rgba(255,190,80,.5);}
   #plaque.done #verseRef{color:#fff2cd;}
 
+  /* ---- 테트리스: 상단 고정 전체 말씀 + 블록에 실린 말씀 조각 ---- */
+  #fragBar{display:none;align-items:center;justify-content:center;gap:6px;
+    margin:-3px 0 6px;line-height:1.1;}
+  body.mode-tetris #fragBar{display:flex;}
+  #fragBar .fbLab{font-size:8px;font-weight:900;letter-spacing:.14em;color:rgba(240,206,140,.70);}
+  #fragNum{font-size:8.5px;font-weight:900;color:#ffe08a;letter-spacing:.05em;
+    background:rgba(255,200,96,.13);border:1px solid rgba(255,210,130,.38);
+    border-radius:6px;padding:1px 6px;line-height:1.25;}
+  #fragNow{font-size:9px;font-weight:900;color:#e8fbff;letter-spacing:.02em;
+    max-width:132px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+    text-shadow:0 0 8px rgba(90,220,255,.7);}
+  /* 테트리스는 전체 말씀이 늘 읽히도록 미완성 글자도 밝게 */
+  body.mode-tetris .vc{color:rgba(232,206,164,.52);}
+  body.mode-tetris .vc.lit{color:#ffe3a0;}
+  .vc.now{color:#eafaff !important;text-shadow:0 0 10px rgba(90,220,255,.95),0 0 2px rgba(255,255,255,.9);}
+  .vc.now.lit{color:#fff8de !important;text-shadow:0 0 12px rgba(255,200,90,.95);}
+
   #banner{position:absolute;left:0;right:0;top:46%;text-align:center;opacity:0;transition:opacity .18s;pointer-events:none;}
   #banner.on{opacity:1;}
   #bannerMain{display:block;font-size:25px;font-weight:900;color:#ffd76a;text-shadow:0 0 18px rgba(255,150,30,.9);}
@@ -361,6 +378,7 @@
     </div>
 
     <div id="plaque">
+      <div id="fragBar"><span class="fbLab">말씀 조각</span><b id="fragNum">0 / 0</b><span id="fragNow"></span></div>
       <div id="verseText"></div>
       <div id="verseRef"></div>
     </div>
@@ -3870,6 +3888,7 @@ function renderVerse(){
   G.revealTotal = idx;
   syncReveal();
   measurePlaque();
+  if (typeof Tet !== 'undefined' && Tet && Tet.syncVerse) Tet.syncVerse();
 }
 
 function syncReveal(){
@@ -4789,7 +4808,8 @@ var ARC_NEED = { galaga: 54, tetris: 40, match3: 42 };   /* 만점까지 필요�
       g_galaga: '갤러그', g_tetris: '테트리스', g_match3: '캔디팡',
       failTop: '블록이 천장까지 찼습니다 · 포인트 없음',
       demo: '체험', demoNotice: '체험 모드 · 포인트 미적립', demoShort: '체험',
-      tetTip: '◀ ▼ ▶ 이동 · ↻ 회전 · ⤓ 즉시낙하  (화면 스와이프도 됩니다)',
+      tetTip: '◀ ▼ ▶ 이동 · ↻ 회전 · ⤓ 즉시낙하 (화면 스와이프도 됩니다) · 블록에 실린 말씀 조각을 쌓아 위 말씀을 완성하세요',
+      fragLab: '말씀 조각', fragDone: '완성 ✦',
       m3Tip: '인접한 두 보석을 바꿔 3개 이상 맞추세요 · 연쇄 콤보!',
       finishBonus: '15단계 완주 보너스 +{p}원', arcadeSub: '성경 암송 아케이드 · 갤러그 · 테트리스 · 캔디팡 15단계',
       arcadeTag: '✦ 놀면서 말씀이 빛납니다 ✦', demoTry: '체험으로 바로 보기',
@@ -4801,7 +4821,8 @@ var ARC_NEED = { galaga: 54, tetris: 40, match3: 42 };   /* 만점까지 필요�
       g_galaga: 'Galaga', g_tetris: 'Tetris', g_match3: 'Candy Pop',
       failTop: 'The stack reached the top · no points',
       demo: 'Try', demoNotice: 'Demo mode · no points earned', demoShort: 'Demo',
-      tetTip: '◀ ▼ ▶ move · ↻ rotate · ⤓ hard drop  (swipe works too)',
+      tetTip: '◀ ▼ ▶ move · ↻ rotate · ⤓ hard drop (swipe works too) · stack the verse pieces carried by the blocks to complete the verse above',
+      fragLab: 'VERSE PIECE', fragDone: 'DONE ✦',
       m3Tip: 'Swap two neighboring gems to match 3 or more · chain combos!',
       finishBonus: '15-stage finish bonus +{p} KRW', arcadeSub: 'Bible recitation arcade · Galaga · Tetris · Candy Pop, 15 stages',
       arcadeTag: '✦ Play and let the Word shine ✦', demoTry: 'Jump to a demo',
@@ -4813,7 +4834,8 @@ var ARC_NEED = { galaga: 54, tetris: 40, match3: 42 };   /* 만점까지 필요�
       g_galaga: 'ギャラガ', g_tetris: 'テトリス', g_match3: 'キャンディポップ',
       failTop: 'ブロックが天井に達しました · ポイントなし',
       demo: '体験', demoNotice: '体験モード · ポイントなし', demoShort: '体験',
-      tetTip: '◀ ▼ ▶ 移動 · ↻ 回転 · ⤓ 即落下（スワイプも可）',
+      tetTip: '◀ ▼ ▶ 移動 · ↻ 回転 · ⤓ 即落下（スワイプも可）· ブロックに乗ったみことばの断片を積んで上の御言葉を完成させよう',
+      fragLab: 'みことばの断片', fragDone: '完成 ✦',
       m3Tip: '隣り合う宝石を入れ替えて3つ以上そろえよう · 連鎖コンボ！',
       finishBonus: '15ステージ完走ボーナス +{p}円', arcadeSub: '聖書暗唱アーケード · ギャラガ・テトリス・キャンディポップ 15ステージ',
       arcadeTag: '✦ 遊びながらみことばが輝きます ✦', demoTry: '体験してみる',
@@ -4825,7 +4847,8 @@ var ARC_NEED = { galaga: 54, tetris: 40, match3: 42 };   /* 만점까지 필요�
       g_galaga: '加拉格', g_tetris: '俄罗斯方块', g_match3: '糖果消消',
       failTop: '方块堆到了顶部 · 无积分',
       demo: '体验', demoNotice: '体验模式 · 不计积分', demoShort: '体验',
-      tetTip: '◀ ▼ ▶ 移动 · ↻ 旋转 · ⤓ 直落（也可滑动）',
+      tetTip: '◀ ▼ ▶ 移动 · ↻ 旋转 · ⤓ 直落（也可滑动）· 把方块上的经文碎片堆起来，完成上方的经文',
+      fragLab: '经文碎片', fragDone: '完成 ✦',
       m3Tip: '交换相邻宝石，连成 3 个以上 · 连锁连击！',
       finishBonus: '15关通关奖励 +{p} 韩元', arcadeSub: '圣经背诵街机 · 加拉格·俄罗斯方块·糖果消消 15关',
       arcadeTag: '✦ 边玩边让经文发光 ✦', demoTry: '立即体验',
@@ -4837,7 +4860,8 @@ var ARC_NEED = { galaga: 54, tetris: 40, match3: 42 };   /* 만점까지 필요�
       g_galaga: 'Galaga', g_tetris: 'Tetris', g_match3: 'Candy Pop',
       failTop: 'La pila llegó al techo · sin puntos',
       demo: 'Probar', demoNotice: 'Modo prueba · sin puntos', demoShort: 'Prueba',
-      tetTip: '◀ ▼ ▶ mover · ↻ girar · ⤓ caída  (también deslizar)',
+      tetTip: '◀ ▼ ▶ mover · ↻ girar · ⤓ caída (también deslizar) · apila los fragmentos que llevan los bloques para completar el versículo de arriba',
+      fragLab: 'FRAGMENTO', fragDone: 'LISTO ✦',
       m3Tip: 'Cambia dos gemas vecinas para unir 3 o más · ¡combos en cadena!',
       finishBonus: 'Bono por completar 15 etapas +{p} KRW', arcadeSub: 'Arcade de memorización · Galaga · Tetris · Candy Pop, 15 etapas',
       arcadeTag: '✦ Juega y haz brillar la Palabra ✦', demoTry: 'Ir a una prueba',
@@ -4916,12 +4940,88 @@ var Tet = (function(){
   };
   var KEYS = ['I','J','L','O','S','T','Z'];
   var board = null, cur = null, nxt = null, que = [];
+  var btxt = null;                 /* 보드 셀에 새겨진 말씀 조각 글자 */
   var acc = 0, dropFx = 0, clearRows = null, clearT = 0, combo = 0;
   var geo = { x: 0, y: 0, c: 26, w: 260, h: 520 };
+  var FRAGS = [], fragI = 0, fragKey = '';
+  var fragNumEl = null, fragNowEl = null, fragLabEl = null;
+
+  /* ---------- 말씀 조각 나누기 ---------- */
+  function splitFrags(txt){
+    var words = String(txt || '').replace(/\s+/g, ' ').split(' '), out = [], ci = 0, i, k, w, part;
+    for (i = 0; i < words.length; i++){
+      w = words[i];
+      if (!w) continue;
+      for (k = 0; k < w.length; k += 4){
+        part = w.substr(k, 4);
+        out.push({ s: part, a: ci + k, b: ci + k + part.length });
+      }
+      ci += w.length;
+    }
+    return out;
+  }
+  function verseKey(){
+    var v = G.verse;
+    return v ? (v.ref + '|' + v.text + '|' + (G.revealTotal || 0)) : '';
+  }
+  function ensureFrags(){
+    var k = verseKey();
+    if (k === fragKey && FRAGS.length) return;
+    fragKey = k;
+    FRAGS = splitFrags(G.verse ? G.verse.text : '');
+    if (!FRAGS.length) FRAGS = [{ s: '✦', a: 0, b: 0 }];
+    fragI = 0;
+  }
+  function cellsOf(m){
+    var out = [], r, c;
+    for (r = 0; r < m.length; r++) for (c = 0; c < m[r].length; c++) if (m[r][c]) out.push([r, c]);
+    return out;
+  }
+  function syncVerse(){
+    fragKey = '';
+    ensureFrags();
+    var i, n = 0;
+    for (i = 0; i < FRAGS.length; i++) if (FRAGS[i].b <= G.reveal) n++;
+    fragI = Math.min(FRAGS.length, n);
+    setFocus(cur ? cur.frag : (FRAGS[fragI % FRAGS.length] || null));
+  }
+  function setFocus(f){
+    if (!fragNumEl) fragNumEl = document.getElementById('fragNum');
+    if (!fragNowEl) fragNowEl = document.getElementById('fragNow');
+    if (!fragLabEl) fragLabEl = document.querySelector('#fragBar .fbLab');
+    if (fragLabEl) fragLabEl.textContent = T('fragLab');
+    var spans = (verseTextEl && verseTextEl.getElementsByClassName) ? verseTextEl.getElementsByClassName('vc') : null;
+    if (spans && spans.length){
+      var i;
+      for (i = 0; i < spans.length; i++) spans[i].classList.remove('now');
+      if (f && !G.plainVerse){
+        for (i = f.a; i < f.b && i < spans.length; i++) spans[i].classList.add('now');
+      }
+    }
+    if (fragNowEl) fragNowEl.textContent = (G.verseDone || !f) ? '' : ('“' + f.s + '”');
+    if (fragNumEl){
+      var t = FRAGS.length || 1;
+      fragNumEl.textContent = G.verseDone ? T('fragDone') : (Math.min(fragI, t) + ' / ' + t);
+    }
+  }
+  function lightFrag(f){
+    if (!f || !G.verse || G.verseDone) return false;
+    var target = Math.min(G.revealTotal, f.b);
+    if (target <= G.reveal) return false;
+    G.prog = Math.max(G.prog, target);
+    var guard = 0, lit = false;
+    while (G.reveal < target && guard++ < 64){ revealNext(); lit = true; }
+    return lit;
+  }
 
   function blank(){
-    var b = [], y, x, r;
-    for (y = 0; y < ROWS; y++){ r = []; for (x = 0; x < COLS; x++) r.push(null); b.push(r); }
+    var b = [], y, x, r, tr;
+    btxt = [];
+    for (y = 0; y < ROWS; y++){
+      r = []; tr = [];
+      for (x = 0; x < COLS; x++){ r.push(null); tr.push(''); }
+      b.push(r); btxt.push(tr);
+    }
     return b;
   }
   function refillBag(){
@@ -4963,9 +5063,14 @@ var Tet = (function(){
     return o;
   }
   function spawnNext(){
+    ensureFrags();
     cur = mk(nxt || popType());
+    cur.frag = FRAGS[fragI % FRAGS.length];
+    cur.fi = fragI;
+    fragI++;
     nxt = popType();
     acc = 0;
+    setFocus(cur.frag);
     if (!fits(cur, cur.x, cur.y)){ cur = null; stageFail('topout'); }
   }
   function move(dx){
@@ -4996,19 +5101,21 @@ var Tet = (function(){
 
   function lock(){
     if (!cur) return;
-    var over = false, r, c, by, bx;
-    for (r = 0; r < cur.m.length; r++){
-      for (c = 0; c < cur.m[r].length; c++){
-        if (!cur.m[r][c]) continue;
-        by = cur.y + r; bx = cur.x + c;
-        if (by < 0){ over = true; continue; }
-        board[by][bx] = cur.c;
-        boom(geo.x + bx * geo.c + geo.c / 2, geo.y + by * geo.c + geo.c / 2, 0.22, cur.c);
-      }
+    var over = false, i, by, bx, ch, cells, frag, s;
+    cells = cellsOf(cur.m);
+    frag = cur.frag || null;
+    s = frag ? frag.s : '';
+    for (i = 0; i < cells.length; i++){
+      by = cur.y + cells[i][0]; bx = cur.x + cells[i][1];
+      ch = s.charAt(i);
+      if (by < 0){ over = true; continue; }
+      board[by][bx] = cur.c;
+      if (ch && btxt && btxt[by]) btxt[by][bx] = ch;
+      boom(geo.x + bx * geo.c + geo.c / 2, geo.y + by * geo.c + geo.c / 2, 0.22, cur.c);
     }
     sLock();
     G.score += 12;
-    verseAdd(1);
+    if (frag) lightFrag(frag); else verseAdd(1);
     var full = [], y, x, ok;
     for (y = 0; y < ROWS; y++){
       ok = true;
@@ -5037,6 +5144,11 @@ var Tet = (function(){
     G.shake = Math.min(14, G.shake + 4 + n * 2);
     board = board.filter(function(row, idx){ return rows.indexOf(idx) < 0; });
     while (board.length < ROWS) board.unshift(new Array(COLS));
+    if (btxt){
+      btxt = btxt.filter(function(row, idx){ return rows.indexOf(idx) < 0; });
+      var zr, zx;
+      while (btxt.length < ROWS){ zr = []; for (zx = 0; zx < COLS; zx++) zr.push(''); btxt.unshift(zr); }
+    }
     spawnNext();
   }
 
@@ -5045,6 +5157,8 @@ var Tet = (function(){
     nxt = popType();
     clearRows = null; acc = 0; dropFx = 0; combo = 0;
     cur = null;
+    fragKey = ''; fragI = 0;
+    ensureFrags();
     spawnNext();
   }
   function update(dt){
@@ -5090,15 +5204,32 @@ var Tet = (function(){
     ctx.globalAlpha = 1;
   }
 
+  /* 블록 셀에 새겨진 말씀 조각 글자 */
+  function glyph(px, py, c, ch, alpha){
+    var fs = Math.max(8, Math.round(c * 0.56));
+    ctx.save();
+    ctx.globalAlpha = alpha === undefined ? 1 : alpha;
+    ctx.font = '900 ' + fs + 'px ' + SANS_KR;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineWidth = Math.max(2, Math.round(c * 0.17));
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(12,7,3,.78)';
+    ctx.strokeText(ch, px + c / 2, py + c / 2 + 0.5);
+    ctx.fillStyle = 'rgba(255,252,240,.96)';
+    ctx.fillText(ch, px + c / 2, py + c / 2 + 0.5);
+    ctx.restore();
+  }
+
   function drawPiece(){
-    var r, c2;
-    for (r = 0; r < cur.m.length; r++){
-      for (c2 = 0; c2 < cur.m[r].length; c2++){
-        if (!cur.m[r][c2]) continue;
-        var by = cur.y + r, bx = cur.x + c2;
-        if (by < 0) continue;
-        block(geo.x + bx * geo.c, geo.y + by * geo.c, geo.c, cur.c, 1);
-      }
+    var cells = cellsOf(cur.m), frag = cur.frag, s = frag ? frag.s : '', i, by, bx, ch, px, py;
+    for (i = 0; i < cells.length; i++){
+      by = cur.y + cells[i][0]; bx = cur.x + cells[i][1];
+      if (by < 0) continue;
+      px = geo.x + bx * geo.c; py = geo.y + by * geo.c;
+      block(px, py, geo.c, cur.c, 1);
+      ch = s.charAt(i);
+      if (ch) glyph(px, py, geo.c, ch, 1);
     }
   }
   function drawGhost(){
@@ -5161,7 +5292,10 @@ var Tet = (function(){
     for (y = 1; y < ROWS; y++){ ctx.beginPath(); ctx.moveTo(x0, y0 + y * c); ctx.lineTo(x0 + geo.w, y0 + y * c); ctx.stroke(); }
     for (y = 0; y < ROWS; y++){
       for (x = 0; x < COLS; x++){
-        if (board[y][x]) block(x0 + x * c, y0 + y * c, c, board[y][x], 1);
+        if (!board[y][x]) continue;
+        block(x0 + x * c, y0 + y * c, c, board[y][x], 1);
+        var ch = (btxt && btxt[y]) ? btxt[y][x] : '';
+        if (ch) glyph(x0 + x * c, y0 + y * c, c, ch, 0.95);
       }
     }
     if (clearRows){
@@ -5209,7 +5343,8 @@ var Tet = (function(){
   return {
     begin: begin, update: update, render: render, layout: layout,
     move: move, rotate: rotate, softDrop: softDrop, hardDrop: hardDrop, autoDrop: autoDrop,
-    state: function(){ return { board: board, cur: cur, nxt: nxt, geo: geo, clearing: !!clearRows, combo: combo }; }
+    syncVerse: syncVerse, frags: function(){ return FRAGS; },
+    state: function(){ return { board: board, cur: cur, nxt: nxt, geo: geo, clearing: !!clearRows, combo: combo, frag: cur ? cur.frag : null, frags: FRAGS }; }
   };
 })();
 
@@ -5533,6 +5668,7 @@ function setModeUI(m){
   var tip = document.getElementById('modeTip');
   if (tip) tip.textContent = (m === 'tetris') ? T('tetTip') : (m === 'match3' ? T('m3Tip') : '');
   if (btnAuto) btnAuto.style.display = (m === 'galaga') ? '' : 'none';
+  if (typeof measurePlaque === 'function') measurePlaque();
 }
 
 function arcLocalizeLabels(){
