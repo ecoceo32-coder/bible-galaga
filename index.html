@@ -5672,7 +5672,7 @@ var M3 = (function(){
         nt.dx = nt.gx; nt.dy = nt.gy;
         board[cr.at] = nt;
         var cp = centerOf(cr.at);
-        addFloat(cp.x, cp.y - 4, T(cr.special === 'color' ? 'm3Rainbow' : (cr.special === 'wrap' ? 'm3Bomb' : 'm3Stripe')), '#fff0c4');
+        addFloat(cp.x, cp.y - geo.c * 0.52, T(cr.special === 'color' ? 'm3Rainbow' : (cr.special === 'wrap' ? 'm3Bomb' : 'm3Stripe')), '#fff0c4');
         sPower();
       }
     }
