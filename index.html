@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>말씀 아케이드 · 성경 암송 15단계 (갤러그 · 테트리스 · 캔디팡)</title>
+<title>말씀 아케이드 · 성경 암송 15단계 (갤러그 · 테트리스 · 캔디크러쉬)</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{
@@ -324,7 +324,7 @@
   .lg-demos button:active{background:rgba(255,225,160,.9);color:#2a1a08;}
   .stmap{margin-top:10px;width:100%;max-width:430px;display:flex;flex-direction:column;gap:4px;}
   .stmap .grow{display:flex;align-items:center;gap:5px;}
-  .stmap .gn{font-size:9px;font-weight:800;color:rgba(240,206,140,.85);width:52px;text-align:right;}
+  .stmap .gn{font-size:8.5px;font-weight:800;color:rgba(240,206,140,.85);width:68px;text-align:right;white-space:nowrap;}
   .stmap .sq{
     flex:1 1 0;height:16px;border-radius:4px;border:1px solid rgba(206,170,110,.28);
     font-size:8px;color:rgba(255,226,180,.5);display:flex;align-items:center;justify-content:center;
@@ -4792,7 +4792,7 @@ function boot(){
 
 /* ============================================================
    🎮 말씀 아케이드 (ARCADE) — 3게임 × 5단계 · 각 120초 · 하루 최대 500원
-   1게임 갤러그(STAGE 1~5) · 2게임 테트리스(STAGE 6~10) · 3게임 캔디팡(STAGE 11~15)
+   1게임 갤러그(STAGE 1~5) · 2게임 테트리스(STAGE 6~10) · 3게임 캔디크러쉬(STAGE 11~15)
    ============================================================ */
 var ARC_PER_GAME = 5;
 var ARC_STAGES = 15;
@@ -4805,65 +4805,75 @@ var ARC_NEED = { galaga: 54, tetris: 40, match3: 42 };   /* 만점까지 필요�
 (function arcI18N(){
   var X = {
     ko: {
-      g_galaga: '갤러그', g_tetris: '테트리스', g_match3: '캔디팡',
+      g_galaga: '갤러그', g_tetris: '테트리스', g_match3: '캔디크러쉬',
       failTop: '블록이 천장까지 찼습니다 · 포인트 없음',
       demo: '체험', demoNotice: '체험 모드 · 포인트 미적립', demoShort: '체험',
       tetTip: '◀ ▼ ▶ 이동 · ↻ 회전 · ⤓ 즉시낙하 (화면 스와이프도 됩니다) · 블록에 실린 말씀 조각을 쌓아 위 말씀을 완성하세요',
       fragLab: '말씀 조각', fragDone: '완성 ✦',
-      m3Tip: '인접한 두 보석을 바꿔 3개 이상 맞추세요 · 연쇄 콤보!',
-      finishBonus: '15단계 완주 보너스 +{p}원', arcadeSub: '성경 암송 아케이드 · 갤러그 · 테트리스 · 캔디팡 15단계',
+      m3Tip: '캔디를 스와이프하거나 두 번 탭해 3개 이상 맞추세요',
+      m3Legend: '특수 캔디', m3L4: '4개 = 줄무늬', m3L5: 'ㄱ자 5개 = 폭탄', m3L6: '일직선 5개 = 무지개',
+      m3Shuffle: '둘 캔디가 없어 섞습니다!', m3Stripe: '줄무늬!', m3Bomb: '폭탄!', m3Rainbow: '무지개!',
+      finishBonus: '15단계 완주 보너스 +{p}원', arcadeSub: '성경 암송 아케이드 · 갤러그 · 테트리스 · 캔디크러쉬 15단계',
       arcadeTag: '✦ 놀면서 말씀이 빛납니다 ✦', demoTry: '체험으로 바로 보기',
       nextStage: '다음 단계', comboWord: '콤보', lineWord: '줄 삭제',
       stageOfGame: '{g} {n}/5', stagePath: '단계 지도', demoPick: '체험할 게임',
       allClearTitle: '15단계 완주!', allClearSub: '말씀 아케이드 ALL CLEAR · 오늘 최대 500원 적립 완료'
     },
     en: {
-      g_galaga: 'Galaga', g_tetris: 'Tetris', g_match3: 'Candy Pop',
+      g_galaga: 'Galaga', g_tetris: 'Tetris', g_match3: 'Candy Crush',
       failTop: 'The stack reached the top · no points',
       demo: 'Try', demoNotice: 'Demo mode · no points earned', demoShort: 'Demo',
       tetTip: '◀ ▼ ▶ move · ↻ rotate · ⤓ hard drop (swipe works too) · stack the verse pieces carried by the blocks to complete the verse above',
       fragLab: 'VERSE PIECE', fragDone: 'DONE ✦',
-      m3Tip: 'Swap two neighboring gems to match 3 or more · chain combos!',
-      finishBonus: '15-stage finish bonus +{p} KRW', arcadeSub: 'Bible recitation arcade · Galaga · Tetris · Candy Pop, 15 stages',
+      m3Tip: 'Swipe a candy or tap twice to match 3 or more',
+      m3Legend: 'SPECIAL CANDY', m3L4: '4 = striped', m3L5: 'L/T 5 = bomb', m3L6: '5 in a row = rainbow',
+      m3Shuffle: 'No moves left · shuffling!', m3Stripe: 'STRIPED!', m3Bomb: 'BOMB!', m3Rainbow: 'RAINBOW!',
+      finishBonus: '15-stage finish bonus +{p} KRW', arcadeSub: 'Bible recitation arcade · Galaga · Tetris · Candy Crush, 15 stages',
       arcadeTag: '✦ Play and let the Word shine ✦', demoTry: 'Jump to a demo',
       nextStage: 'Next stage', comboWord: 'COMBO', lineWord: 'LINES',
       stageOfGame: '{g} {n}/5', stagePath: 'Stage map', demoPick: 'Demo game',
       allClearTitle: 'All 15 stages clear!', allClearSub: 'Verse Arcade ALL CLEAR · today\'s 500 KRW complete'
     },
     ja: {
-      g_galaga: 'ギャラガ', g_tetris: 'テトリス', g_match3: 'キャンディポップ',
+      g_galaga: 'ギャラガ', g_tetris: 'テトリス', g_match3: 'キャンディクラッシュ',
       failTop: 'ブロックが天井に達しました · ポイントなし',
       demo: '体験', demoNotice: '体験モード · ポイントなし', demoShort: '体験',
       tetTip: '◀ ▼ ▶ 移動 · ↻ 回転 · ⤓ 即落下（スワイプも可）· ブロックに乗ったみことばの断片を積んで上の御言葉を完成させよう',
       fragLab: 'みことばの断片', fragDone: '完成 ✦',
-      m3Tip: '隣り合う宝石を入れ替えて3つ以上そろえよう · 連鎖コンボ！',
-      finishBonus: '15ステージ完走ボーナス +{p}円', arcadeSub: '聖書暗唱アーケード · ギャラガ・テトリス・キャンディポップ 15ステージ',
+      m3Tip: 'キャンディをスワイプ（または2回タップ）して3つ以上そろえよう',
+      m3Legend: '特殊キャンディ', m3L4: '4個 = ストライプ', m3L5: 'L字5個 = ボム', m3L6: '一直線5個 = レインボー',
+      m3Shuffle: '手がないのでシャッフル！', m3Stripe: 'ストライプ！', m3Bomb: 'ボム！', m3Rainbow: 'レインボー！',
+      finishBonus: '15ステージ完走ボーナス +{p}円', arcadeSub: '聖書暗唱アーケード · ギャラガ・テトリス・キャンディクラッシュ 15ステージ',
       arcadeTag: '✦ 遊びながらみことばが輝きます ✦', demoTry: '体験してみる',
       nextStage: '次のステージ', comboWord: 'コンボ', lineWord: 'ライン',
       stageOfGame: '{g} {n}/5', stagePath: 'ステージ案内', demoPick: '体験するゲーム',
       allClearTitle: '15ステージ完走！', allClearSub: 'みことばアーケード ALL CLEAR · 本日500円の上限に到達'
     },
     zh: {
-      g_galaga: '加拉格', g_tetris: '俄罗斯方块', g_match3: '糖果消消',
+      g_galaga: '加拉格', g_tetris: '俄罗斯方块', g_match3: '糖果消消乐',
       failTop: '方块堆到了顶部 · 无积分',
       demo: '体验', demoNotice: '体验模式 · 不计积分', demoShort: '体验',
       tetTip: '◀ ▼ ▶ 移动 · ↻ 旋转 · ⤓ 直落（也可滑动）· 把方块上的经文碎片堆起来，完成上方的经文',
       fragLab: '经文碎片', fragDone: '完成 ✦',
-      m3Tip: '交换相邻宝石，连成 3 个以上 · 连锁连击！',
-      finishBonus: '15关通关奖励 +{p} 韩元', arcadeSub: '圣经背诵街机 · 加拉格·俄罗斯方块·糖果消消 15关',
+      m3Tip: '滑动（或连点两次）糖果，连成 3 个以上',
+      m3Legend: '特殊糖果', m3L4: '4个 = 条纹', m3L5: 'L形5个 = 炸弹', m3L6: '直线5个 = 彩虹',
+      m3Shuffle: '没有可走的一步，重新洗牌！', m3Stripe: '条纹！', m3Bomb: '炸弹！', m3Rainbow: '彩虹！',
+      finishBonus: '15关通关奖励 +{p} 韩元', arcadeSub: '圣经背诵街机 · 加拉格·俄罗斯方块·糖果消消乐 15关',
       arcadeTag: '✦ 边玩边让经文发光 ✦', demoTry: '立即体验',
       nextStage: '下一关', comboWord: '连击', lineWord: '消行',
       stageOfGame: '{g} {n}/5', stagePath: '关卡说明', demoPick: '体验游戏',
       allClearTitle: '15关全部通关！', allClearSub: '经文街机 ALL CLEAR · 今日 500 韩元已满'
     },
     es: {
-      g_galaga: 'Galaga', g_tetris: 'Tetris', g_match3: 'Candy Pop',
+      g_galaga: 'Galaga', g_tetris: 'Tetris', g_match3: 'Candy Crush',
       failTop: 'La pila llegó al techo · sin puntos',
       demo: 'Probar', demoNotice: 'Modo prueba · sin puntos', demoShort: 'Prueba',
       tetTip: '◀ ▼ ▶ mover · ↻ girar · ⤓ caída (también deslizar) · apila los fragmentos que llevan los bloques para completar el versículo de arriba',
       fragLab: 'FRAGMENTO', fragDone: 'LISTO ✦',
-      m3Tip: 'Cambia dos gemas vecinas para unir 3 o más · ¡combos en cadena!',
-      finishBonus: 'Bono por completar 15 etapas +{p} KRW', arcadeSub: 'Arcade de memorización · Galaga · Tetris · Candy Pop, 15 etapas',
+      m3Tip: 'Desliza un caramelo o toca dos veces para unir 3 o más',
+      m3Legend: 'CARAMELO ESPECIAL', m3L4: '4 = rayas', m3L5: 'L/T 5 = bomba', m3L6: '5 en línea = arcoíris',
+      m3Shuffle: '¡Sin movimientos, mezclando!', m3Stripe: '¡RAYAS!', m3Bomb: '¡BOMBA!', m3Rainbow: '¡ARCOÍRIS!',
+      finishBonus: 'Bono por completar 15 etapas +{p} KRW', arcadeSub: 'Arcade de memorización · Galaga · Tetris · Candy Crush, 15 etapas',
       arcadeTag: '✦ Juega y haz brillar la Palabra ✦', demoTry: 'Ir a una prueba',
       nextStage: 'Siguiente etapa', comboWord: 'COMBO', lineWord: 'LÍNEAS',
       stageOfGame: '{g} {n}/5', stagePath: 'Ruta de etapas', demoPick: 'Juego de prueba',
@@ -5349,296 +5359,929 @@ var Tet = (function(){
 })();
 
 /* ============================================================
-   3게임 · 캔디팡 (매치3)
+   3게임 · 말씀 캔디크러쉬 (스와이프 3매치 말씀 퍼즐)
+   · 8×8 보드 · 말씀 상징 캔디 6종 (십자가·성경책·비둘기·물고기·면류관·올리브잎)
+   · 인접한 두 캔디를 스와이프(드래그) 또는 두 번 탭으로 자리 교환
+   · 3개 이상 가로/세로 매치 → 팡! 위에서 새 캔디가 떨어지며 연쇄 콤보
+   · 4개 → 줄무늬 캔디 / ㄱ·ㄴ자 5개 → 폭탄 캔디 / 일직선 5개 → 무지개 캔디
+   · 매치마다 상단 금장 명판의 말씀이 한 글자씩 밝아지고, 완성하면 ×2 축복 모드
+   · 둘 수 있는 수가 없으면 자동 셔플
    ============================================================ */
 var M3 = (function(){
   var N = 8, TY = 6;
-  var COLORS = ['#ff5d8f', '#ffc82e', '#57e07a', '#4bb8ff', '#c07bff', '#ff8a3d'];
-  var board = [], sel = -1, phase = 'idle', ph = 0, combo = 0, shakeT = 0;
-  var geo = { x: 0, y: 0, c: 52 };
-  var downTile = -1, downX = 0, downY = 0, swiped = false;
-  var popT = {};
+  var COL  = ['#ff4d6d', '#ffb52e', '#4fb8ff', '#1fc9b4', '#a56bff', '#9ad92b'];
+  var COLD = ['#7d0d22', '#7a4200', '#0a4470', '#046054', '#40148a', '#476c00'];
+  var COLL = ['#ffc9d3', '#ffe8b3', '#c9edff', '#b6f7ec', '#e4d4ff', '#eafaa8'];
 
-  function at(x, y){ return (x < 0 || y < 0 || x >= N || y >= N) ? -1 : board[y * N + x]; }
-  function setAt(x, y, v){ if (x >= 0 && y >= 0 && x < N && y < N) board[y * N + x] = v; }
-  function rndT(){ return Math.floor(Math.random() * TY); }
-  function tileXY(px, py){
+  var board = [];                       /* 64칸: 타일 객체 또는 null */
+  var geo = { x: 0, y: 0, c: 54 };
+  var phase = 'idle';                   /* idle | swap | unswap | resolve | pop | fall | shuffle */
+  var phaseT = 0, combo = 0, comboT = 0;
+  var sel = -1, pressed = -1, downTile = -1, downX = 0, downY = 0, swiped = false;
+  var swapA = -1, swapB = -1, swapBad = false, bombMode = false;
+  var pops = [];                        /* 터지는 캔디 */
+  var hint = { a: -1, b: -1, t: 0 };
+  var idleT = 0, shuffleDone = false, checkT = 0;
+  var lastClearN = 0, chainMax = 0, chainSum = 0;
+
+  /* ---------- 기본 ---------- */
+  function idxOf(x, y){ return y * N + x; }
+  function tileAt(x, y){ return (x < 0 || y < 0 || x >= N || y >= N) ? null : board[y * N + x]; }
+  function rndType(){ return Math.floor(Math.random() * TY); }
+  function mk(t, s){
+    return { t: t, s: s || '', gx: 0, gy: 0, dx: 0, dy: 0, ax: 0, ay: 0, at: 0, ad: 0, ez: 'smooth' };
+  }
+  function adjacent(a, b){
+    if (a < 0 || b < 0) return false;
+    var ax = a % N, ay = Math.floor(a / N), bx = b % N, by = Math.floor(b / N);
+    return Math.abs(ax - bx) + Math.abs(ay - by) === 1;
+  }
+  function cellAt(px, py){
     var x = Math.floor((px - geo.x) / geo.c), y = Math.floor((py - geo.y) / geo.c);
     if (x < 0 || y < 0 || x >= N || y >= N) return -1;
     return y * N + x;
   }
-  function tileCenter(i){ var x = i % N, y = Math.floor(i / N); return { x: geo.x + x * geo.c + geo.c / 2, y: geo.y + y * geo.c + geo.c / 2 }; }
+  function centerOf(i){
+    var x = i % N, y = Math.floor(i / N);
+    return { x: geo.x + x * geo.c + geo.c / 2, y: geo.y + y * geo.c + geo.c / 2 };
+  }
 
-  function findMatches(){
-    var mark = [], y, x, run, k, found = false;
-    for (k = 0; k < N * N; k++) mark.push(0);
+  /* ---------- 이동 애니메이션 ---------- */
+  function moveTile(tl, gx, gy, dur, ez){
+    tl.ax = tl.dx; tl.ay = tl.dy;
+    tl.gx = gx; tl.gy = gy;
+    tl.at = 0; tl.ad = Math.max(0.02, dur || 0.14); tl.ez = ez || 'smooth';
+  }
+  function updateTiles(dt){
+    var i, tl, k, e;
+    for (i = 0; i < board.length; i++){
+      tl = board[i];
+      if (!tl || !tl.ad) continue;
+      tl.at += dt;
+      k = tl.at / tl.ad;
+      if (k >= 1){ tl.dx = tl.gx; tl.dy = tl.gy; tl.ad = 0; continue; }
+      e = (tl.ez === 'fall') ? k * k : (k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k));
+      tl.dx = tl.ax + (tl.gx - tl.ax) * e;
+      tl.dy = tl.ay + (tl.gy - tl.ay) * e;
+    }
+  }
+  function anyAnim(){
+    for (var i = 0; i < board.length; i++) if (board[i] && board[i].ad) return true;
+    return false;
+  }
+
+  /* ---------- 매치 찾기 ---------- */
+  function findRuns(){
+    var out = [], x, y, run, k, tl, nb, cells;
     for (y = 0; y < N; y++){
-      run = 1;
-      for (x = 1; x <= N; x++){
-        var same = (x < N) && at(x, y) >= 0 && at(x, y) === at(x - 1, y);
-        if (same) run++;
-        else {
-          if (run >= 3){ found = true; for (k = 0; k < run; k++) mark[(x - 1 - k) + y * N] = 1; }
-          run = 1;
+      x = 0;
+      while (x < N){
+        tl = tileAt(x, y);
+        if (!tl || tl.t < 0){ x++; continue; }
+        run = 1;
+        while (x + run < N){
+          nb = tileAt(x + run, y);
+          if (nb && nb.t === tl.t) run++; else break;
         }
+        if (run >= 3){
+          cells = [];
+          for (k = 0; k < run; k++) cells.push(idxOf(x + k, y));
+          out.push({ dir: 'h', len: run, cells: cells, t: tl.t });
+        }
+        x += run;
       }
     }
     for (x = 0; x < N; x++){
-      run = 1;
-      for (y = 1; y <= N; y++){
-        var same2 = (y < N) && at(x, y) >= 0 && at(x, y) === at(x, y - 1);
-        if (same2) run++;
-        else {
-          if (run >= 3){ found = true; for (k = 0; k < run; k++) mark[x + (y - 1 - k) * N] = 1; }
-          run = 1;
+      y = 0;
+      while (y < N){
+        tl = tileAt(x, y);
+        if (!tl || tl.t < 0){ y++; continue; }
+        run = 1;
+        while (y + run < N){
+          nb = tileAt(x, y + run);
+          if (nb && nb.t === tl.t) run++; else break;
+        }
+        if (run >= 3){
+          cells = [];
+          for (k = 0; k < run; k++) cells.push(idxOf(x, y + k));
+          out.push({ dir: 'v', len: run, cells: cells, t: tl.t });
+        }
+        y += run;
+      }
+    }
+    return out;
+  }
+  function groupRuns(runs){
+    var parent = {}, i, j, k, ci, root, groups = [], map = {};
+    function find(a){ while (parent[a] !== a){ parent[a] = parent[parent[a]]; a = parent[a]; } return a; }
+    function uni(a, b){ a = find(a); b = find(b); if (a !== b) parent[b] = a; }
+    for (i = 0; i < runs.length; i++){
+      for (j = 0; j < runs[i].cells.length; j++){
+        ci = runs[i].cells[j];
+        if (parent[ci] === undefined) parent[ci] = ci;
+      }
+    }
+    for (i = 0; i < runs.length; i++){
+      for (j = 1; j < runs[i].cells.length; j++) uni(runs[i].cells[0], runs[i].cells[j]);
+    }
+    for (i = 0; i < runs.length; i++){
+      root = find(runs[i].cells[0]);
+      if (!map[root]){ map[root] = { runs: [], cells: [], seen: {}, t: runs[i].t }; groups.push(map[root]); }
+      map[root].runs.push(runs[i]);
+    }
+    for (i = 0; i < groups.length; i++){
+      for (j = 0; j < groups[i].runs.length; j++){
+        for (k = 0; k < groups[i].runs[j].cells.length; k++){
+          ci = groups[i].runs[j].cells[k];
+          if (!groups[i].seen[ci]){ groups[i].seen[ci] = 1; groups[i].cells.push(ci); }
         }
       }
     }
-    return found ? mark : null;
+    return groups;
   }
-  function wouldMatch(a, b){
-    var t = board[a]; board[a] = board[b]; board[b] = t;
-    var m = !!findMatches();
-    t = board[a]; board[a] = board[b]; board[b] = t;
-    return m;
+  function specialFor(g){
+    var i, best = 0, hasH = false, hasV = false;
+    for (i = 0; i < g.runs.length; i++){
+      if (g.runs[i].len > best) best = g.runs[i].len;
+      if (g.runs[i].dir === 'h') hasH = true; else hasV = true;
+    }
+    if (best >= 5) return 'color';
+    if (hasH && hasV && g.cells.length >= 5) return 'wrap';
+    for (i = 0; i < g.runs.length; i++){
+      if (g.runs[i].len === 4) return g.runs[i].dir === 'h' ? 'row' : 'col';
+    }
+    return '';
+  }
+  function placeCell(g, swapped){
+    var i, j, k;
+    for (i = 0; i < g.cells.length; i++){
+      for (j = 0; j < swapped.length; j++) if (g.cells[i] === swapped[j]) return g.cells[i];
+    }
+    for (i = 0; i < g.runs.length; i++){
+      for (j = 0; j < g.runs.length; j++){
+        if (i === j) continue;
+        for (k = 0; k < g.runs[i].cells.length; k++){
+          if (g.runs[j].cells.indexOf(g.runs[i].cells[k]) >= 0) return g.runs[i].cells[k];
+        }
+      }
+    }
+    return g.cells[Math.floor(g.cells.length / 2)];
+  }
+
+  /* ---------- 가능한 수 ---------- */
+  function testSwap(a, b){
+    var ta = board[a], tb = board[b];
+    if (!ta || !tb) return false;
+    if (ta.s === 'color' || tb.s === 'color') return true;
+    board[a] = tb; board[b] = ta;
+    var ok = findRuns().length > 0;
+    board[a] = ta; board[b] = tb;
+    return ok;
   }
   function hasMove(){
-    var x, y;
+    var x, y, a;
     for (y = 0; y < N; y++){
       for (x = 0; x < N; x++){
-        if (x + 1 < N && wouldMatch(y * N + x, y * N + x + 1)) return true;
-        if (y + 1 < N && wouldMatch(y * N + x, (y + 1) * N + x)) return true;
+        a = idxOf(x, y);
+        if (board[a] && board[a].s === 'color') return true;
+        if (x + 1 < N && testSwap(a, a + 1)) return true;
+        if (y + 1 < N && testSwap(a, a + N)) return true;
       }
     }
     return false;
   }
+  function findMove(){
+    var x, y, a;
+    for (y = 0; y < N; y++){
+      for (x = 0; x < N; x++){
+        a = idxOf(x, y);
+        if (board[a] && board[a].s === 'color') return [a, x + 1 < N ? a + 1 : a - 1];
+        if (x + 1 < N && testSwap(a, a + 1)) return [a, a + 1];
+        if (y + 1 < N && testSwap(a, a + N)) return [a, a + N];
+      }
+    }
+    return null;
+  }
+
+  /* ---------- 보드 만들기 · 섞기 ---------- */
   function build(){
-    var i, y, x, guard;
-    board = [];
-    for (i = 0; i < N * N; i++) board.push(-1);
-    for (y = 0; y < N; y++){
-      for (x = 0; x < N; x++){
-        guard = 0;
-        do {
-          board[y * N + x] = rndT();
-          guard++;
-        } while (guard < 24 && (
-          (x >= 2 && at(x, y) === at(x - 1, y) && at(x, y) === at(x - 2, y)) ||
-          (y >= 2 && at(x, y) === at(x, y - 1) && at(x, y) === at(x, y - 2))
-        ));
+    var x, y, guard = 0, t, g2, tl;
+    do {
+      for (y = 0; y < N; y++){
+        for (x = 0; x < N; x++){
+          g2 = 0;
+          do {
+            t = rndType();
+            g2++;
+          } while (g2 < 40 && (
+            (x >= 2 && tileAt(x - 1, y) && tileAt(x - 2, y) && tileAt(x - 1, y).t === t && tileAt(x - 2, y).t === t) ||
+            (y >= 2 && tileAt(x, y - 1) && tileAt(x, y - 2) && tileAt(x, y - 1).t === t && tileAt(x, y - 2).t === t)
+          ));
+          tl = mk(t, '');
+          tl.gx = x; tl.gy = y; tl.dx = x; tl.dy = y;
+          board[idxOf(x, y)] = tl;
+        }
+      }
+      guard++;
+    } while (guard < 30 && (findRuns().length > 0 || !hasMove()));
+  }
+  function doShuffleTypes(){
+    var tries = 0, i, tl, guard = 0;
+    do {
+      for (i = 0; i < board.length; i++){
+        tl = board[i];
+        if (!tl || tl.s === 'color') continue;
+        tl.t = rndType();
+      }
+      tries++;
+    } while (tries < 80 && (findRuns().length > 0 || !hasMove()));
+    while (!hasMove() && guard++ < 40) build();      /* 그래도 막히면 새 판 */
+  }
+  function startShuffle(){
+    phase = 'shuffle'; phaseT = 0.5; shuffleDone = false;
+    sMove();
+    addFloat(W / 2, geo.y + geo.c * N * 0.5, T('m3Shuffle'), '#ffe08a');
+  }
+
+  /* ---------- 터뜨리기 ---------- */
+  function collectClear(seed){
+    var clear = {}, list = [], work = [], i, guard = 0, ci, tl, x, y, k, xx, yy, tt;
+    function add(v){
+      if (v < 0 || v >= N * N || clear[v]) return;
+      clear[v] = 1; list.push(v); work.push(v);
+    }
+    for (i = 0; i < seed.length; i++) add(seed[i]);
+    while (work.length && guard++ < 600){
+      ci = work.shift();
+      tl = board[ci];
+      if (!tl || !tl.s) continue;
+      x = ci % N; y = Math.floor(ci / N);
+      if (tl.s === 'row'){ for (k = 0; k < N; k++) add(idxOf(k, y)); }
+      else if (tl.s === 'col'){ for (k = 0; k < N; k++) add(idxOf(x, k)); }
+      else if (tl.s === 'wrap'){
+        for (yy = y - 1; yy <= y + 1; yy++){
+          for (xx = x - 1; xx <= x + 1; xx++) add(idxOf(xx, yy));
+        }
+      } else if (tl.s === 'color'){
+        tt = tl.t;
+        if (tt >= 0){
+          for (k = 0; k < N * N; k++) if (board[k] && board[k].t === tt) add(k);
+        }
       }
     }
-    if (!hasMove()) build();
-  }
-  function shuffleBoard(){
-    var i, j, t;
-    for (i = board.length - 1; i > 0; i--){ j = Math.floor(Math.random() * (i + 1)); t = board[i]; board[i] = board[j]; board[j] = t; }
-    if (findMatches() || !hasMove()) shuffleBoard();
-  }
-  function begin(){
-    build();
-    sel = -1; phase = 'idle'; ph = 0; combo = 0; popT = {}; shakeT = 0;
-    downTile = -1;
+    return list;
   }
 
-  function trySwap(a, b){
-    if (phase !== 'idle' || a < 0 || b < 0) return false;
-    var ax = a % N, ay = Math.floor(a / N), bx = b % N, by = Math.floor(b / N);
-    if (Math.abs(ax - bx) + Math.abs(ay - by) !== 1) return false;
-    var t = board[a]; board[a] = board[b]; board[b] = t;
-    if (findMatches()){
-      sel = -1; phase = 'clear'; ph = 0; combo = 0;
-      sSwap();
-      return true;
-    }
-    t = board[a]; board[a] = board[b]; board[b] = t;
-    sBad();
-    shakeT = 0.22;
-    return false;
-  }
-
-  function clearCells(mark){
-    var i, n = 0;
-    for (i = 0; i < mark.length; i++){
-      if (!mark[i]) continue;
-      n++;
-      popT[i] = 0.26;
-      var p = tileCenter(i);
-      boom(p.x, p.y, 0.42, COLORS[board[i]], false);
-    }
-    if (!n) return 0;
-    var mult = 1 + combo * 0.5;
-    var pts = Math.round(n * 40 * mult * (G.verseDone ? 2 : 1));
+  function blast(seed, created, bonus){
+    var list = collectClear(seed), n = list.length, i, ci, tl, p, sumX = 0, sumY = 0;
+    lastClearN = n;
+    if (n > chainMax) chainMax = n;
+    chainSum += n;
+    if (!n){ phase = 'idle'; comboT = 0; return; }
+    var mult = (1 + combo * 0.5) * (G.verseDone ? 2 : 1);
+    var pts = Math.round(n * 25 * mult) + (bonus || 0);
     G.score += pts;
-    var first = -1;
-    for (i = 0; i < mark.length; i++) if (mark[i]) { first = i; break; }
-    if (first >= 0){ var c = tileCenter(first); addFloat(c.x, c.y - 8, '+' + pts, '#ffe08a'); }
-    verseAdd(1 + 0.3 * Math.min(6, combo));
+    for (i = 0; i < n; i++){
+      ci = list[i];
+      tl = board[ci];
+      if (!tl) continue;
+      p = centerOf(ci);
+      pops.push({ t: tl.t, s: tl.s, x: p.x, y: p.y, c: geo.c, ttl: 0.28, max: 0.28 });
+      if (tl.s) boom(p.x, p.y, 0.5, tl.s === 'color' ? '#fff0b8' : COL[tl.t < 0 ? 0 : tl.t], n > 12);
+      else if (i % 3 === 0) sparkTrail(p.x, p.y, COL[tl.t < 0 ? 0 : tl.t]);
+      sumX += p.x; sumY += p.y;
+      board[ci] = null;
+    }
+    if (n >= 8) boom(sumX / n, sumY / n, 0.7, '#ffe6a8', true);
+    addFloat(sumX / n, sumY / n - 6, '+' + pts, '#ffe08a');
+    verseAdd(Math.min(6, 1 + combo * 0.5 + (created ? created.length * 0.5 : 0)));
     sPop(n + combo * 2);
-    if (combo > 0) G.shake = Math.min(10, G.shake + 2.4);
-    G.flash = Math.max(G.flash, combo > 1 ? 0.5 : 0.2);
-    for (i = 0; i < board.length; i++) if (mark[i]) board[i] = -1;
-    return n;
+    if (combo > 0){
+      G.shake = Math.min(11, G.shake + 2.2 + combo);
+      comboT = 1.0;
+    }
+    G.flash = Math.max(G.flash, combo > 1 ? 0.42 : 0.16);
+
+    /* 특수 캔디 생성 */
+    if (created){
+      for (i = 0; i < created.length; i++){
+        var cr = created[i];
+        if (cr.at < 0) continue;
+        var nt = mk(cr.special === 'color' ? -1 : cr.t, cr.special);
+        nt.gx = cr.at % N; nt.gy = Math.floor(cr.at / N);
+        nt.dx = nt.gx; nt.dy = nt.gy;
+        board[cr.at] = nt;
+        var cp = centerOf(cr.at);
+        addFloat(cp.x, cp.y - 4, T(cr.special === 'color' ? 'm3Rainbow' : (cr.special === 'wrap' ? 'm3Bomb' : 'm3Stripe')), '#fff0c4');
+        sPower();
+      }
+    }
+    phase = 'pop'; phaseT = 0.24;
   }
+
+  function resolveNow(){
+    var runs = findRuns(), groups, plans = [], i, g, s, seed = [], swapped = [];
+    if (!runs.length){
+      combo = 0; phase = 'idle'; sel = -1;
+      afterResolve();
+      return;
+    }
+    groups = groupRuns(runs);
+    if (swapA >= 0) swapped = [swapA, swapB];
+    for (i = 0; i < groups.length; i++){
+      g = groups[i];
+      s = specialFor(g);
+      plans.push({ cells: g.cells, special: s, at: s ? placeCell(g, swapped) : -1, t: g.t });
+      seed = seed.concat(g.cells);
+    }
+    blast(seed, plans, 0);
+  }
+
+  function afterResolve(){
+    swapA = -1; swapB = -1; bombMode = false;
+    if (!hasMove()) startShuffle();
+  }
+
+  /* ---------- 중력 · 새 캔디 ---------- */
   function applyGravity(){
-    var x, y, write;
+    var x, y, write, tl, d, spawn;
     for (x = 0; x < N; x++){
       write = N - 1;
       for (y = N - 1; y >= 0; y--){
-        var v = at(x, y);
-        if (v >= 0){ setAt(x, write, v); if (write !== y) setAt(x, y, -1); write--; }
+        tl = board[idxOf(x, y)];
+        if (!tl) continue;
+        if (write !== y){
+          board[idxOf(x, write)] = tl;
+          board[idxOf(x, y)] = null;
+          d = write - y;
+          moveTile(tl, x, write, Math.min(0.34, 0.05 + 0.05 * d), 'fall');
+        }
+        write--;
       }
-      while (write >= 0){ setAt(x, write, rndT()); write--; }
+      spawn = 0;
+      while (write >= 0){
+        tl = mk(rndType(), '');
+        tl.gx = x; tl.gy = write;
+        tl.dx = x; tl.dy = -1 - spawn;
+        board[idxOf(x, write)] = tl;
+        moveTile(tl, x, write, Math.min(0.4, 0.10 + 0.05 * (write + 1 + spawn)), 'fall');
+        spawn++;
+        write--;
+      }
     }
   }
 
+  /* ---------- 시작 · 입력 ---------- */
+  function begin(){
+    board = [];
+    for (var i = 0; i < N * N; i++) board.push(null);
+    build();
+    phase = 'idle'; phaseT = 0; combo = 0; comboT = 0;
+    sel = -1; pressed = -1; downTile = -1; swiped = false;
+    swapA = -1; swapB = -1; swapBad = false; bombMode = false;
+    pops = []; hint = { a: -1, b: -1, t: 0 }; idleT = 0;
+    layout();
+  }
+
+  function doSwap(a, b){
+    var ta = board[a], tb = board[b], ax = a % N, ay = Math.floor(a / N), bx = b % N, by = Math.floor(b / N);
+    board[a] = tb; board[b] = ta;
+    if (tb) moveTile(tb, ax, ay, 0.13);
+    if (ta) moveTile(ta, bx, by, 0.13);
+  }
+
+  function trySwap(a, b){
+    if (phase !== 'idle' || !adjacent(a, b)) return false;
+    var ta = board[a], tb = board[b];
+    if (!ta || !tb) return false;
+    chainMax = 0; chainSum = 0;
+    doSwap(a, b);
+    swapA = a; swapB = b;
+    if (ta.s === 'color' || tb.s === 'color'){
+      swapBad = false; bombMode = true; phase = 'swap'; phaseT = 0.14;
+      sSwap();
+      return true;
+    }
+    bombMode = false;
+    swapBad = !findRuns().length;
+    phase = 'swap'; phaseT = 0.14;
+    if (swapBad) sBad(); else sSwap();
+    return !swapBad;
+  }
+
+  function bombSeed(){
+    var ta = board[swapA], tb = board[swapB], seed = [swapA, swapB], i;
+    if (ta && ta.s === 'color' && tb && tb.s === 'color'){
+      seed = [];
+      for (i = 0; i < N * N; i++) if (board[i]) seed.push(i);
+      return seed;
+    }
+    var cb = (ta && ta.s === 'color') ? swapA : swapB;
+    var other = (cb === swapA) ? tb : ta;
+    if (!other || other.t < 0) return [cb];
+    seed = [cb];
+    for (i = 0; i < N * N; i++) if (board[i] && board[i].t === other.t) seed.push(i);
+    return seed;
+  }
+
+  /* ---------- 업데이트 ---------- */
   function update(dt){
     if (G.state !== 'playing') return;
-    if (shakeT > 0) shakeT -= dt;
-    var k;
-    for (k in popT){ if (popT.hasOwnProperty(k)){ popT[k] -= dt; if (popT[k] < 0) delete popT[k]; } }
-    if (phase === 'clear'){
-      ph += dt;
-      if (ph >= 0.24){
-        var mark = findMatches();
-        if (mark){ clearCells(mark); applyGravity(); phase = 'fall'; ph = 0; }
-        else { phase = 'idle'; combo = 0; }
+    if (comboT > 0) comboT -= dt;
+    updateTiles(dt);
+
+    var i;
+    for (i = pops.length - 1; i >= 0; i--){
+      pops[i].ttl -= dt;
+      if (pops[i].ttl <= 0) pops.splice(i, 1);
+    }
+
+    if (phase === 'swap'){
+      phaseT -= dt;
+      if (phaseT > 0) return;
+      if (swapBad){
+        doSwap(swapA, swapB);
+        phase = 'unswap'; phaseT = 0.13;
+        return;
       }
+      if (bombMode){
+        combo = 0;
+        var seed = bombSeed();
+        blast(seed, null, 120);
+        return;
+      }
+      combo = 0;
+      resolveNow();
+      return;
+    }
+    if (phase === 'unswap'){
+      phaseT -= dt;
+      if (phaseT <= 0){ phase = 'idle'; sel = -1; swapA = -1; swapB = -1; idleT = 0; }
+      return;
+    }
+    if (phase === 'pop'){
+      phaseT -= dt;
+      if (phaseT <= 0){ applyGravity(); phase = 'fall'; phaseT = 0.12; }
       return;
     }
     if (phase === 'fall'){
-      ph += dt;
-      if (ph >= 0.14){
-        if (findMatches()){ phase = 'clear'; ph = 0; combo++; }
-        else {
-          phase = 'idle'; combo = 0;
-          if (!hasMove()) shuffleBoard();
-        }
-      }
+      phaseT -= dt;
+      if (phaseT > 0 || anyAnim()) return;
+      if (findRuns().length){ combo++; phase = 'resolve'; resolveNow(); }
+      else { phase = 'idle'; combo = 0; sel = -1; afterResolve(); idleT = 0; }
+      return;
+    }
+    if (phase === 'shuffle'){
+      phaseT -= dt;
+      if (!shuffleDone && phaseT <= 0.26){ doShuffleTypes(); shuffleDone = true; }
+      if (phaseT <= 0){ phase = 'idle'; idleT = 0; }
+      return;
+    }
+
+    /* idle: 둘 수 있는 수 확인 · 힌트 */
+    idleT += dt; checkT += dt;
+    if (checkT > 0.8){
+      checkT = 0;
+      if (!hasMove()){ startShuffle(); return; }
+    }
+    if (hint.t > 0) hint.t -= dt;
+    if (idleT > 4.4 && hint.t <= 0){
+      var mv = findMove();
+      if (mv){ hint.a = mv[0]; hint.b = mv[1]; hint.t = 2.6; }
+      idleT = 0;
     }
   }
 
+  /* ---------- 좌표 ---------- */
   function layout(){
-    var top = G.panel.bottom + 12;
-    var bot = H * (1 - 30 / Math.max(320, canvasCssH));
-    var c = Math.floor(Math.min((W - 18) / N, (bot - top) / N));
-    c = Math.max(12, c);
+    var top = G.panel.bottom + 10;
+    var bot = H * (1 - 94 / Math.max(320, canvasCssH));   /* 하단 안내문 자리 확보 */
+    var c = Math.floor(Math.min((W - 22) / N, (bot - top) / N));
+    c = Math.max(14, c);
     geo.c = c;
     geo.x = Math.round((W - c * N) / 2);
-    geo.y = Math.round(top + 4);
+    var bh = c * N;
+    var room = bot - top - bh;
+    geo.legendH = room >= 98 ? Math.min(96, room - 6) : 0;
+    var group = bh + (geo.legendH ? geo.legendH + 14 : 0);
+    geo.y = Math.round(top + clamp((bot - top - group) * 0.34, 0, 70));
   }
 
-  function gem(cx, cy, r, type, alpha, scale){
-    var col = COLORS[type], g;
-    ctx.save();
-    ctx.globalAlpha = alpha === undefined ? 1 : alpha;
-    ctx.translate(cx, cy);
-    if (scale && scale !== 1) ctx.scale(scale, scale);
-    g = ctx.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.1, 0, 0, r);
-    g.addColorStop(0, '#ffffff');
-    g.addColorStop(0.35, col);
-    g.addColorStop(1, 'rgba(0,0,0,.55)');
-    ctx.fillStyle = g;
-    ctx.shadowColor = col;
-    ctx.shadowBlur = 10;
+  /* ---------- 말씀 상징 그리기 ---------- */
+  function rs(x, y, w, h, r){ rr(ctx, x, y, w, h, r); ctx.fill(); }
+  function star(x, y, r1, r2, n){
+    var i, a;
     ctx.beginPath();
-    switch (type % 6){
-      case 0: ctx.arc(0, 0, r, 0, TAU); break;
-      case 1:
-        ctx.moveTo(0, -r); ctx.lineTo(r, 0); ctx.lineTo(0, r); ctx.lineTo(-r, 0); ctx.closePath(); break;
-      case 2: rr(ctx, -r * 0.85, -r * 0.85, r * 1.7, r * 1.7, r * 0.45); break;
-      case 3:
-        ctx.moveTo(0, -r); ctx.lineTo(r * 0.86, r * 0.5); ctx.lineTo(-r * 0.86, r * 0.5); ctx.closePath(); break;
-      case 4:
-        for (var i = 0; i < 6; i++){
-          var a = -Math.PI / 2 + i * TAU / 6;
-          if (i) ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-          else ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
-        }
-        ctx.closePath(); break;
-      default:
-        for (var j = 0; j < 10; j++){
-          var a2 = -Math.PI / 2 + j * TAU / 10, rr2 = (j % 2 ? r * 0.45 : r);
-          if (j) ctx.lineTo(Math.cos(a2) * rr2, Math.sin(a2) * rr2);
-          else ctx.moveTo(Math.cos(a2) * rr2, Math.sin(a2) * rr2);
-        }
-        ctx.closePath(); break;
+    for (i = 0; i < n * 2; i++){
+      a = -Math.PI / 2 + i * Math.PI / n;
+      var rr2 = (i % 2) ? r2 : r1;
+      if (i) ctx.lineTo(x + Math.cos(a) * rr2, y + Math.sin(a) * rr2);
+      else ctx.moveTo(x + Math.cos(a) * rr2, y + Math.sin(a) * rr2);
     }
+    ctx.closePath();
+  }
+  function symCross(s){
+    var w = s * 0.30;
+    rs(-w, -s * 0.98, w * 2, s * 1.96, w * 0.55);
+    rs(-s * 0.74, -s * 0.34, s * 1.48, s * 0.42, s * 0.12);
+  }
+  function symBible(s, t){
+    ctx.fillStyle = 'rgba(255,255,255,.98)';
+    rs(-s * 0.66, -s * 0.84, s * 1.32, s * 1.68, s * 0.16);
+    ctx.fillStyle = COL[t];
+    rs(-s * 0.66, -s * 0.84, s * 0.24, s * 1.68, s * 0.10);
+    ctx.fillStyle = COL[t];
+    rs(s * 0.06, -s * 0.42, s * 0.20, s * 0.86, s * 0.04);
+    rs(-s * 0.16, -s * 0.22, s * 0.64, s * 0.19, s * 0.04);
+  }
+  function symDove(s, t){
+    ctx.fillStyle = 'rgba(255,255,255,.98)';
+    /* 몸통 + 머리 */
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.46, s * 0.20);
+    ctx.quadraticCurveTo(-s * 0.34, -s * 0.26, s * 0.16, -s * 0.30);
+    ctx.quadraticCurveTo(s * 0.40, -s * 0.40, s * 0.50, -s * 0.52);
+    ctx.quadraticCurveTo(s * 0.30, -s * 0.02, -s * 0.06, s * 0.34);
+    ctx.quadraticCurveTo(-s * 0.26, s * 0.44, -s * 0.46, s * 0.20);
+    ctx.closePath(); ctx.fill();
+    /* 부리 */
+    ctx.beginPath();
+    ctx.moveTo(s * 0.46, -s * 0.54); ctx.lineTo(s * 0.84, -s * 0.38); ctx.lineTo(s * 0.44, -s * 0.28);
+    ctx.closePath(); ctx.fill();
+    /* 날개 */
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.06, s * 0.10);
+    ctx.quadraticCurveTo(s * 0.02, -s * 0.72, s * 0.52, -s * 0.62);
+    ctx.quadraticCurveTo(s * 0.18, -s * 0.36, s * 0.18, s * 0.14);
+    ctx.closePath(); ctx.fill();
+    /* 꼬리 */
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.40, s * 0.14); ctx.lineTo(-s * 1.00, s * 0.36); ctx.lineTo(-s * 0.96, s * 0.66);
+    ctx.lineTo(-s * 0.44, s * 0.36);
+    ctx.closePath(); ctx.fill();
+    /* 눈 */
+    ctx.fillStyle = COL[t];
+    ctx.beginPath(); ctx.arc(s * 0.30, -s * 0.36, s * 0.07, 0, TAU); ctx.fill();
+  }
+  function symFish(s, t){
+    ctx.fillStyle = 'rgba(255,255,255,.97)';
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.76, 0);
+    ctx.quadraticCurveTo(-s * 0.04, -s * 0.74, s * 0.70, 0);
+    ctx.quadraticCurveTo(-s * 0.04, s * 0.74, -s * 0.76, 0);
+    ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.70, 0); ctx.lineTo(-s * 1.02, -s * 0.52); ctx.lineTo(-s * 1.02, s * 0.52);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = COL[t];
+    ctx.beginPath(); ctx.arc(s * 0.42, -s * 0.14, s * 0.085, 0, TAU); ctx.fill();
+  }
+  function symCrown(s, t){
+    ctx.fillStyle = 'rgba(255,255,255,.97)';
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.84, s * 0.38);
+    ctx.lineTo(-s * 0.94, -s * 0.44);
+    ctx.lineTo(-s * 0.42, s * 0.02);
+    ctx.lineTo(0, -s * 0.68);
+    ctx.lineTo(s * 0.42, s * 0.02);
+    ctx.lineTo(s * 0.94, -s * 0.44);
+    ctx.lineTo(s * 0.84, s * 0.38);
+    ctx.closePath(); ctx.fill();
+    rs(-s * 0.84, s * 0.34, s * 1.68, s * 0.30, s * 0.08);
+    ctx.fillStyle = COL[t];
+    for (var i = -1; i <= 1; i++){
+      ctx.beginPath(); ctx.arc(i * s * 0.44, s * 0.49, s * 0.095, 0, TAU); ctx.fill();
+    }
+  }
+  function symOlive(s, t){
+    ctx.save();
+    ctx.rotate(-0.38);
+    ctx.fillStyle = 'rgba(255,255,255,.98)';
+    ctx.beginPath();
+    ctx.moveTo(0, -s * 0.98);
+    ctx.quadraticCurveTo(s * 0.78, -s * 0.10, 0, s * 0.98);
+    ctx.quadraticCurveTo(-s * 0.78, -s * 0.10, 0, -s * 0.98);
     ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.lineWidth = 1.6;
-    ctx.strokeStyle = 'rgba(255,255,255,.45)';
-    ctx.stroke();
-    ctx.globalAlpha = 1;
+    ctx.strokeStyle = COL[t];
+    ctx.lineWidth = Math.max(1, s * 0.09);
+    ctx.beginPath(); ctx.moveTo(0, -s * 0.78); ctx.lineTo(0, s * 0.78); ctx.stroke();
+    for (var i = -2; i <= 2; i++){
+      if (!i) continue;
+      ctx.beginPath();
+      ctx.moveTo(0, i * s * 0.26);
+      ctx.lineTo(i > 0 ? s * 0.24 : -s * 0.24, i * s * 0.26 - s * 0.12);
+      ctx.stroke();
+    }
+    ctx.restore();
+    ctx.fillStyle = COL[t];
+    ctx.beginPath(); ctx.arc(s * 0.46, s * 0.62, s * 0.20, 0, TAU); ctx.fill();
+    ctx.fillStyle = COL[t];
+    ctx.fillRect(-s * 0.16, s * 0.72, s * 0.10, s * 0.26);
+  }
+  function symbol(t, cx, cy, s, alpha){
+    if (t < 0) return;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.globalAlpha = alpha;
+    ctx.shadowColor = 'rgba(0,0,0,.42)';
+    ctx.shadowBlur = s * 0.26;
+    ctx.shadowOffsetY = s * 0.06;
+    switch (t){
+      case 0: symCross(s); break;
+      case 1: symBible(s, t); break;
+      case 2: symDove(s, t); break;
+      case 3: symFish(s, t); break;
+      case 4: symCrown(s, t); break;
+      default: symOlive(s, t);
+    }
     ctx.restore();
   }
 
+  /* ---------- 캔디 그리기 ---------- */
+  function candyBody(cx, cy, r, t, alpha){
+    var tt = t < 0 ? 0 : t;
+    var g = ctx.createLinearGradient(cx - r * 0.8, cy - r, cx + r * 0.5, cy + r);
+    g.addColorStop(0, COLL[tt]);
+    g.addColorStop(0.42, COL[tt]);
+    g.addColorStop(1, COLD[tt]);
+    ctx.globalAlpha = alpha;
+    rr(ctx, cx - r, cy - r, r * 2, r * 2, r * 0.46);
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.lineWidth = Math.max(1, r * 0.085);
+    ctx.strokeStyle = 'rgba(255,255,255,.30)';
+    rr(ctx, cx - r * 0.95, cy - r * 0.95, r * 1.9, r * 1.9, r * 0.43);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(cx - r * 0.10, cy - r * 0.55, r * 0.44, r * 0.15, -0.22, 0, TAU);
+    ctx.fillStyle = 'rgba(255,255,255,.30)';
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  function candyRainbow(cx, cy, r, alpha, rot){
+    var i, a0, a1;
+    ctx.globalAlpha = alpha;
+    for (i = 0; i < 6; i++){
+      a0 = rot + i * TAU / 6; a1 = a0 + TAU / 6 + 0.02;
+      ctx.beginPath(); ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, r, a0, a1); ctx.closePath();
+      ctx.fillStyle = COL[i]; ctx.fill();
+    }
+    var g = ctx.createRadialGradient(cx - r * 0.34, cy - r * 0.4, r * 0.05, cx, cy, r);
+    g.addColorStop(0, 'rgba(255,255,255,.62)');
+    g.addColorStop(0.55, 'rgba(255,255,255,0)');
+    g.addColorStop(1, 'rgba(0,0,0,.34)');
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.fillStyle = g; ctx.fill();
+    ctx.lineWidth = Math.max(1, r * 0.09);
+    ctx.strokeStyle = 'rgba(255,255,255,.72)';
+    ctx.beginPath(); ctx.arc(cx, cy, r * 0.97, 0, TAU); ctx.stroke();
+    ctx.fillStyle = '#fffdf4';
+    star(cx, cy, r * 0.44, r * 0.19, 5);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  function stripes(cx, cy, r, dir, alpha){
+    var i, w = r * 0.15;
+    ctx.globalAlpha = alpha * 0.75;
+    ctx.fillStyle = 'rgba(255,255,255,.95)';
+    for (i = -1; i <= 1; i++){
+      if (dir === 'row') rs(cx - r * 0.82, cy + i * r * 0.44 - w / 2, r * 1.64, w, w * 0.5);
+      else rs(cx + i * r * 0.44 - w / 2, cy - r * 0.82, w, r * 1.64, w * 0.5);
+    }
+    ctx.globalAlpha = 1;
+  }
+  function wrapFx(cx, cy, r, tt){
+    var i, a, k = 0.74 + 0.05 * Math.sin(tt * 7);
+    ctx.strokeStyle = 'rgba(255,255,255,.88)';
+    ctx.lineWidth = Math.max(1.4, r * 0.11);
+    ctx.beginPath(); ctx.arc(cx, cy, r * k, 0, TAU); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.95)';
+    for (i = 0; i < 4; i++){
+      a = Math.PI / 4 + i * Math.PI / 2;
+      star(cx + Math.cos(a) * r * k, cy + Math.sin(a) * r * k, r * 0.14, r * 0.055, 4);
+      ctx.fill();
+    }
+  }
+  function drawCandy(t, s, cx, cy, r, alpha, rot){
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    if (s === 'color') candyRainbow(cx, cy, r, 1, rot || 0);
+    else {
+      candyBody(cx, cy, r, t, 1);
+      if (s === 'row' || s === 'col') stripes(cx, cy, r, s, 1);
+      symbol(t, cx, cy, r * 0.72, 1);
+      if (s === 'wrap') wrapFx(cx, cy, r, rot || 0);
+    }
+    ctx.restore();
+  }
+
+  /* ---------- 그리기 ---------- */
   function render(){
     layout();
-    var c = geo.c, x, y, i;
+    var c = geo.c, x, y, i, tl, alphaAll = 1;
+    if (phase === 'shuffle') alphaAll = clamp(Math.abs(phaseT - 0.25) / 0.25, 0.15, 1);
+    var pad = Math.max(4, c * 0.12);
+    var bx = geo.x - pad, by = geo.y - pad, bw = c * N + pad * 2, bh = c * N + pad * 2;
+    var rot = G.t || 0;
+
     ctx.save();
-    ctx.fillStyle = 'rgba(8,6,12,.72)';
-    rr(ctx, geo.x - 5, geo.y - 5, c * N + 10, c * N + 10, 14); ctx.fill();
-    ctx.strokeStyle = 'rgba(206,170,110,.45)';
-    ctx.lineWidth = 1.6; ctx.stroke();
+
+    /* 프레임 */
+    var g = ctx.createLinearGradient(bx, by, bx, by + bh);
+    g.addColorStop(0, 'rgba(52,32,19,.96)');
+    g.addColorStop(0.42, 'rgba(26,16,11,.97)');
+    g.addColorStop(1, 'rgba(10,7,5,.98)');
+    ctx.shadowColor = G.verseDone ? 'rgba(255,205,110,.55)' : 'rgba(255,170,60,.20)';
+    ctx.shadowBlur = G.verseDone ? 26 : 16;
+    rr(ctx, bx, by, bw, bh, c * 0.30);
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = G.verseDone ? 'rgba(255,232,160,.92)' : 'rgba(206,170,110,.52)';
+    rr(ctx, bx, by, bw, bh, c * 0.30);
+    ctx.stroke();
+
+    /* 칸 */
     for (y = 0; y < N; y++){
       for (x = 0; x < N; x++){
-        i = y * N + x;
-        var v = board[i];
-        var cx = geo.x + x * c + c / 2, cy = geo.y + y * c + c / 2;
-        ctx.fillStyle = (x + y) % 2 ? 'rgba(255,236,190,.035)' : 'rgba(0,0,0,.16)';
-        ctx.fillRect(geo.x + x * c, geo.y + y * c, c, c);
-        if (sel === i){
-          ctx.strokeStyle = 'rgba(255,226,150,.95)';
-          ctx.lineWidth = 2.4;
-          rr(ctx, geo.x + x * c + 2, geo.y + y * c + 2, c - 4, c - 4, 7);
-          ctx.stroke();
-        }
-        if (v < 0) continue;
-        var pop = popT[i] || 0;
-        var scale = pop > 0 ? (0.6 + 0.4 * (pop / 0.26)) : 1;
-        var alpha = pop > 0 ? Math.min(1, pop / 0.12) : 1;
-        gem(cx, cy, c * 0.36, v, alpha, scale);
+        ctx.fillStyle = (x + y) % 2 ? 'rgba(255,236,190,.045)' : 'rgba(0,0,0,.24)';
+        rr(ctx, geo.x + x * c + 1.5, geo.y + y * c + 1.5, c - 3, c - 3, c * 0.24);
+        ctx.fill();
       }
     }
-    ctx.restore();
-    if (combo > 0){
+
+    ctx.save();
+    rr(ctx, geo.x - 1, geo.y - 1, c * N + 2, c * N + 2, c * 0.2);
+    ctx.clip();
+
+    /* 캔디 */
+    for (i = 0; i < N * N; i++){
+      tl = board[i];
+      if (!tl) continue;
+      drawCandy(tl.t, tl.s, geo.x + (tl.dx + 0.5) * c, geo.y + (tl.dy + 0.5) * c, c * 0.42, alphaAll, rot + i * 0.4);
+    }
+
+    /* 터지는 캔디 */
+    for (i = 0; i < pops.length; i++){
+      var pp = pops[i], k = 1 - pp.ttl / pp.max, sc = 1 + 0.5 * k;
+      drawCandy(pp.t, pp.s, pp.x, pp.y, pp.c * 0.42 * sc, Math.max(0, 1 - k * 1.15), rot + i);
+      ctx.globalAlpha = Math.max(0, 1 - k) * 0.5;
+      ctx.strokeStyle = '#fff8e0';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(pp.x, pp.y, pp.c * (0.34 + 0.5 * k), 0, TAU); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    /* 선택 · 눌림 · 힌트 */
+    function ring(ix, col, w, alpha){
+      var rx = ix % N, ry = Math.floor(ix / N);
       ctx.save();
-      ctx.font = '900 16px ' + SANS_KR;
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#ffe08a';
-      ctx.shadowColor = 'rgba(255,160,40,.9)';
-      ctx.shadowBlur = 14;
-      ctx.fillText(T('comboWord') + ' ×' + (1 + combo), W / 2, geo.y + c * N * 0.5);
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = col;
+      ctx.lineWidth = w;
+      ctx.shadowColor = col;
+      ctx.shadowBlur = 12;
+      rr(ctx, geo.x + rx * c + 2.5, geo.y + ry * c + 2.5, c - 5, c - 5, c * 0.22);
+      ctx.stroke();
       ctx.restore();
     }
+    var pulse = 0.55 + 0.45 * Math.sin(rot * 6.5);
+    function hintCell(ix, al){
+      var hx = ix % N, hy = Math.floor(ix / N);
+      ctx.save();
+      ctx.globalAlpha = al * 0.30;
+      rr(ctx, geo.x + hx * c + 2, geo.y + hy * c + 2, c - 4, c - 4, c * 0.22);
+      ctx.fillStyle = '#bfefff';
+      ctx.fill();
+      ctx.globalAlpha = al;
+      ctx.strokeStyle = '#eaffff';
+      ctx.lineWidth = 2.6;
+      ctx.shadowColor = '#8fe4ff';
+      ctx.shadowBlur = 14;
+      rr(ctx, geo.x + hx * c + 2, geo.y + hy * c + 2, c - 4, c - 4, c * 0.22);
+      ctx.stroke();
+      ctx.restore();
+    }
+    if (hint.a >= 0 && hint.t > 0){
+      hintCell(hint.a, pulse);
+      hintCell(hint.b, pulse);
+    }
+    if (sel >= 0) ring(sel, 'rgba(255,226,150,.98)', 3, 1);
+    if (pressed >= 0 && pressed !== sel) ring(pressed, 'rgba(255,255,255,.8)', 2.4, 0.85);
+    ctx.restore();
+
+    /* 콤보 */
+    if (combo > 0){
+      var ca = clamp(comboT * 1.6, 0, 1);
+      var cs = 1 + Math.max(0, comboT - 0.72) * 1.2;
+      ctx.save();
+      ctx.globalAlpha = 0.30 * ca;
+      ctx.fillStyle = '#ffce5a';
+      ctx.fillRect(geo.x, geo.y + c * N * 0.34, c * N, c * 1.9);
+      ctx.globalAlpha = ca;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '900 ' + Math.round(c * 0.52) + 'px ' + SANS_KR;
+      ctx.fillStyle = '#fff4cf';
+      ctx.shadowColor = 'rgba(255,150,40,.95)';
+      ctx.shadowBlur = 18;
+      ctx.fillText(T('comboWord') + ' ×' + (combo + 1), W / 2, geo.y + c * N * 0.46);
+      ctx.restore();
+    }
+
+    /* 축복 모드 배지 */
+    if (G.verseDone){
+      var bxx = geo.x + c * N - c * 0.16, byy = geo.y - c * 0.10;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(bxx, byy, c * 0.26, 0, TAU);
+      ctx.fillStyle = 'rgba(32,18,8,.95)';
+      ctx.fill();
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = 'rgba(255,224,150,.95)';
+      ctx.stroke();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '900 ' + Math.round(c * 0.21) + 'px ' + SANS_KR;
+      ctx.fillStyle = '#ffe9b0';
+      ctx.fillText('×2', bxx, byy + c * 0.01);
+      ctx.restore();
+    }
+
+    ctx.restore();
+
+    drawLegend();
   }
 
+  /* ---------- 범례 (남는 공간) ---------- */
+  function drawLegend(){
+    var c = geo.c;
+    if (!geo.legendH) return;
+    var w = Math.min(W - 44, 400);
+    var hh = geo.legendH;
+    var x0 = (W - w) / 2;
+    var y0 = geo.y + c * N + 14;
+    ctx.save();
+    rr(ctx, x0, y0, w, hh, 14);
+    ctx.fillStyle = 'rgba(22,14,9,.70)';
+    ctx.fill();
+    ctx.lineWidth = 1.3;
+    ctx.strokeStyle = 'rgba(206,170,110,.32)';
+    ctx.stroke();
+
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.font = '900 9px ' + SANS_KR;
+    ctx.fillStyle = 'rgba(240,206,140,.82)';
+    ctx.fillText(T('m3Legend'), x0 + 12, y0 + 15);
+
+    var items = [
+      { s: 'row', t: 2, lab: T('m3L4') },
+      { s: 'wrap', t: 4, lab: T('m3L5') },
+      { s: 'color', t: 0, lab: T('m3L6') }
+    ];
+    var i, cw = (w - 20) / 3, cx, cy = y0 + hh * 0.52, r = Math.min(15, hh * 0.23);
+    for (i = 0; i < 3; i++){
+      cx = x0 + 10 + cw * (i + 0.5);
+      drawCandy(items[i].t, items[i].s, cx, cy, r, 1, (G.t || 0) + i);
+      ctx.textAlign = 'center';
+      ctx.font = '800 8px ' + SANS_KR;
+      ctx.fillStyle = 'rgba(255,228,180,.86)';
+      ctx.fillText(items[i].lab, cx, y0 + hh - 13);
+    }
+    ctx.restore();
+  }
+
+  /* ---------- 입력 ---------- */
   function onDown(px, py){
     if (G.state !== 'playing') return;
-    downTile = tileXY(px, py);
+    var i = cellAt(px, py);
+    pressed = i; downTile = i;
     downX = px; downY = py; swiped = false;
-    if (downTile >= 0) sel = downTile;
+    idleT = 0;
+    if (hint.t > 0) hint.t = 0;
   }
   function onMove(px, py){
-    if (G.state !== 'playing' || downTile < 0 || swiped) return;
-    var dx = px - downX, dy = py - downY, th = geo.c * 0.55;
+    if (G.state !== 'playing' || phase !== 'idle' || swiped || downTile < 0) return;
+    var dx = px - downX, dy = py - downY, th = geo.c * 0.34;
     if (Math.abs(dx) < th && Math.abs(dy) < th) return;
-    var tx = downTile % N, ty = Math.floor(downTile / N), nb;
-    if (Math.abs(dx) > Math.abs(dy)) nb = ty * N + tx + (dx > 0 ? 1 : -1);
-    else nb = (ty + (dy > 0 ? 1 : -1)) * N + tx;
-    if (nb < 0 || nb >= N * N) return;
-    if (Math.abs((nb % N) - tx) + Math.abs(Math.floor(nb / N) - ty) !== 1) return;
+    var x = downTile % N, y = Math.floor(downTile / N), nx = x, ny = y;
+    if (Math.abs(dx) >= Math.abs(dy)) nx += dx > 0 ? 1 : -1;
+    else ny += dy > 0 ? 1 : -1;
+    if (nx < 0 || ny < 0 || nx >= N || ny >= N){ swiped = true; return; }
     swiped = true;
-    trySwap(downTile, nb);
-    downTile = -1;
+    var a = downTile;
+    downTile = -1; pressed = -1;
+    trySwap(a, idxOf(nx, ny));
   }
   function onUp(px, py){
-    if (G.state !== 'playing') return;
-    var up = tileXY(px, py);
-    if (!swiped && up >= 0 && downTile >= 0){
-      if (up === downTile){ sel = up; }
-      else if (trySwap(downTile, up)){ downTile = -1; }
+    if (G.state !== 'playing'){ pressed = -1; downTile = -1; return; }
+    var up = cellAt(px, py);
+    pressed = -1;
+    if (phase !== 'idle'){ downTile = -1; return; }
+    if (!swiped && up >= 0 && downTile >= 0 && up === downTile){
+      if (sel === up) sel = -1;
+      else if (sel >= 0 && adjacent(sel, up)){ var a = sel; sel = -1; trySwap(a, up); }
       else sel = up;
     }
     downTile = -1;
@@ -5647,8 +6290,42 @@ var M3 = (function(){
   return {
     begin: begin, update: update, render: render, layout: layout,
     onDown: onDown, onMove: onMove, onUp: onUp, trySwap: trySwap,
-    moveTo: function(a, b){ return trySwap(a, b); },
-    state: function(){ return { board: board, phase: phase, combo: combo, geo: geo, hasMove: hasMove() }; }
+    moveTo: function(a, b){
+      if (phase !== 'idle' || !adjacent(a, b)) return false;
+      var ta = board[a], tb = board[b];
+      if (!ta || !tb) return false;
+      if (ta.s === 'color' || tb.s === 'color') return trySwap(a, b);
+      if (!testSwap(a, b)) return false;
+      return trySwap(a, b);
+    },
+    findMove: findMove,
+    debugSet: function(rows, specs){
+      if (!rows || rows.length !== N) return false;
+      board = [];
+      for (var y = 0; y < N; y++){
+        for (var x = 0; x < N; x++){
+          var tl = mk(rows[y][x], '');
+          tl.gx = x; tl.gy = y; tl.dx = x; tl.dy = y;
+          if (specs && specs[y * N + x]){ tl.s = specs[y * N + x]; if (tl.s === 'color') tl.t = -1; }
+          board.push(tl);
+        }
+      }
+      phase = 'idle'; phaseT = 0; combo = 0; comboT = 0;
+      sel = -1; pressed = -1; downTile = -1; swapA = -1; swapB = -1;
+      pops = []; hint = { a: -1, b: -1, t: 0 }; idleT = 0;
+      return true;
+    },
+    state: function(){
+      var flat = [], i;
+      for (i = 0; i < N * N; i++) flat.push(board[i] ? { t: board[i].t, s: board[i].s } : null);
+      return {
+        board: flat, phase: phase, combo: combo, geo: geo,
+        hasMove: hasMove(), move: findMove(), sel: sel,
+        running: findRuns().length, lastClear: lastClearN,
+        hint: hint.a, hintT: Math.round(hint.t * 100) / 100,
+        maxClear: chainMax, moveCleared: chainSum
+      };
+    }
   };
 })();
 
@@ -5884,7 +6561,7 @@ function afterQuiz(){
   beginStage();
 }
 
-/* ---------- 입력 (테트리스 · 캔디팡) ---------- */
+/* ---------- 입력 (테트리스 · 캔디크러쉬) ---------- */
 function arcWorld(ev){
   var r = canvas.getBoundingClientRect();
   return {
